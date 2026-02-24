@@ -35,7 +35,9 @@ function applySettings(settings) {
     css += `
       [data-testid="tweetText"], 
       [data-testid="tweetText"] *,
-      [data-testid="cellInnerDiv"] button[role="button"] span {
+      [data-testid="cellInnerDiv"] button[role="button"] span,
+      [data-testid="tweetTextarea_0"],
+      [data-testid="tweetTextarea_0"] * {
         font-size: ${fontSizeNum}px !important;
         line-height: 1.5 !important;
       }
@@ -81,7 +83,8 @@ function applySettings(settings) {
   if (currentSettings.hideComposer) {
     css += `
       main [data-testid="primaryColumn"] > div > div:first-child,
-      main [data-testid="primaryColumn"] > div > div:has([data-testid="tweetTextarea_0"]) {
+      main [data-testid="primaryColumn"] > div > div:has([data-testid="tweetTextarea_0"]),
+      [data-testid="inline_reply_offscreen"] {
         opacity: 0 !important;
         transition: opacity 0.3s ease !important;
         z-index: 99 !important; /* Ensure it stays above other elements when visible */
@@ -89,7 +92,9 @@ function applySettings(settings) {
       main [data-testid="primaryColumn"] > div > div:first-child:hover,
       main [data-testid="primaryColumn"] > div > div:first-child:focus-within,
       main [data-testid="primaryColumn"] > div > div:focus-within:has([data-testid="tweetTextarea_0"]),
-      main [data-testid="primaryColumn"] > div > div:hover:has([data-testid="tweetTextarea_0"]) {
+      main [data-testid="primaryColumn"] > div > div:hover:has([data-testid="tweetTextarea_0"]),
+      [data-testid="inline_reply_offscreen"]:hover,
+      [data-testid="inline_reply_offscreen"]:focus-within {
         opacity: 1 !important;
       }
     `;
