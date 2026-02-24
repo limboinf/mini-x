@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Mini X Tweaks",
+  "version": "1.0",
+  "description": "Customize X (Twitter) reading experience: custom font size, custom font family, and auto-hide sidebar.",
+  "permissions": ["storage"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Mini X 配置"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://x.com/*", "*://twitter.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
