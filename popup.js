@@ -4,8 +4,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const fontSizeVal = document.getElementById('font-size-val');
   const hideSidebarToggle = document.getElementById('hide-sidebar');
   const hideComposerToggle = document.getElementById('hide-composer');
-  const mediaBlurToggle = document.getElementById('media-blur');
   const hideMetricsToggle = document.getElementById('hide-metrics');
+  const hideIconToggle = document.getElementById('hide-icon');
 
   // Load saved settings
   chrome.storage.sync.get({
@@ -14,7 +14,8 @@ document.addEventListener('DOMContentLoaded', () => {
     hideSidebar: true,
     hideComposer: true,
     mediaBlur: true,
-    hideMetrics: true
+    hideMetrics: true,
+    hideIcon: true
   }, (result) => {
     fontFamilyInput.value = result.fontFamily;
     fontSizeInput.value = result.fontSize;
@@ -23,6 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
     hideComposerToggle.checked = result.hideComposer;
     mediaBlurToggle.checked = result.mediaBlur;
     hideMetricsToggle.checked = result.hideMetrics;
+    hideIconToggle.checked = result.hideIcon;
   });
 
   // Save and broadcast updates
@@ -33,7 +35,8 @@ document.addEventListener('DOMContentLoaded', () => {
       hideSidebar: hideSidebarToggle.checked,
       hideComposer: hideComposerToggle.checked,
       mediaBlur: mediaBlurToggle.checked,
-      hideMetrics: hideMetricsToggle.checked
+      hideMetrics: hideMetricsToggle.checked,
+      hideIcon: hideIconToggle.checked
     };
 
     chrome.storage.sync.set(settings, () => {
@@ -63,4 +66,5 @@ document.addEventListener('DOMContentLoaded', () => {
   hideComposerToggle.addEventListener('change', saveSettings);
   mediaBlurToggle.addEventListener('change', saveSettings);
   hideMetricsToggle.addEventListener('change', saveSettings);
+  hideIconToggle.addEventListener('change', saveSettings);
 });

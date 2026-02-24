@@ -4,7 +4,8 @@ let currentSettings = {
   hideSidebar: true,
   hideComposer: true,
   mediaBlur: true,
-  hideMetrics: true
+  hideMetrics: true,
+  hideIcon: true
 };
 
 function applySettings(settings) {
@@ -137,7 +138,76 @@ function applySettings(settings) {
     `;
   }
 
+  // Favicon logic
+  updateFavicon(currentSettings.hideIcon);
+
   styleEl.textContent = css;
+}
+
+let faviconObserver = null;
+const transparentIconUrl = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg"/>';
+
+function updateFavicon(hide) {
+  const getIconLinks = () => document.querySelectorAll('link[rel~="icon"]');
+
+  if (hide) {
+    getIconLinks().forEach(link => {
+      if (!link.dataset.originalHref) {
+        link.dataset.originalHref = link.href;
+      }
+      if (link.href !== transparentIconUrl) {
+        link.href = transparentIconUrl;
+      }
+    });
+
+    if (!faviconObserver) {
+      faviconObserver = new MutationObserver((mutations) => {
+        let shouldUpdate = false;
+        mutations.forEach((mutation) => {
+          if (mutation.type === 'attributes' && mutation.attributeName === 'href') {
+            const link = mutation.target;
+            if (link.href !== transparentIconUrl) {
+              link.dataset.originalHref = link.href;
+              shouldUpdate = true;
+            }
+          } else if (mutation.type === 'childList') {
+            mutation.addedNodes.forEach(node => {
+              if (node.nodeName === 'LINK' && node.rel && node.rel.includes('icon')) {
+                shouldUpdate = true;
+              }
+            });
+          }
+        });
+
+        if (shouldUpdate) {
+          getIconLinks().forEach(link => {
+            if (!link.dataset.originalHref && link.href !== transparentIconUrl) {
+              link.dataset.originalHref = link.href;
+            }
+            if (link.href !== transparentIconUrl) {
+              link.href = transparentIconUrl;
+            }
+          });
+        }
+      });
+
+      getIconLinks().forEach(link => {
+        faviconObserver.observe(link, { attributes: true, attributeFilter: ['href'] });
+      });
+      faviconObserver.observe(document.head, { childList: true });
+    }
+  } else {
+    if (faviconObserver) {
+      faviconObserver.disconnect();
+      faviconObserver = null;
+    }
+    getIconLinks().forEach(link => {
+      if (link.dataset.originalHref) {
+        link.href = link.dataset.originalHref;
+        delete link.dataset.originalHref;
+      }
+    });
+  }
 }
 
 // Load initial settings
@@ -147,7 +217,8 @@ chrome.storage.sync.get({
   hideSidebar: true,
   hideComposer: true,
   mediaBlur: true,
-  hideMetrics: true
+  hideMetrics: true,
+  hideIcon: true
 }, (result) => {
   applySettings(result);
 });
