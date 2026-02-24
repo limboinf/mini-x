@@ -4,19 +4,25 @@ document.addEventListener('DOMContentLoaded', () => {
   const fontSizeVal = document.getElementById('font-size-val');
   const hideSidebarToggle = document.getElementById('hide-sidebar');
   const hideComposerToggle = document.getElementById('hide-composer');
+  const mediaBlurToggle = document.getElementById('media-blur');
+  const hideMetricsToggle = document.getElementById('hide-metrics');
 
   // Load saved settings
   chrome.storage.sync.get({
     fontFamily: '',
     fontSize: '15',
     hideSidebar: true,
-    hideComposer: true
+    hideComposer: true,
+    mediaBlur: true,
+    hideMetrics: true
   }, (result) => {
     fontFamilyInput.value = result.fontFamily;
     fontSizeInput.value = result.fontSize;
     fontSizeVal.textContent = result.fontSize;
     hideSidebarToggle.checked = result.hideSidebar;
     hideComposerToggle.checked = result.hideComposer;
+    mediaBlurToggle.checked = result.mediaBlur;
+    hideMetricsToggle.checked = result.hideMetrics;
   });
 
   // Save and broadcast updates
@@ -25,14 +31,22 @@ document.addEventListener('DOMContentLoaded', () => {
       fontFamily: fontFamilyInput.value.trim(),
       fontSize: fontSizeInput.value,
       hideSidebar: hideSidebarToggle.checked,
-      hideComposer: hideComposerToggle.checked
+      hideComposer: hideComposerToggle.checked,
+      mediaBlur: mediaBlurToggle.checked,
+      hideMetrics: hideMetricsToggle.checked
     };
 
     chrome.storage.sync.set(settings, () => {
       chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
-        if (tabs[0] && (tabs[0].url.includes('x.com') || tabs[0].url.includes('twitter.com'))) {
-          // Send message to active tab to update styles immediately
-          chrome.tabs.sendMessage(tabs[0].id, { action: 'updateSettings', settings });
+        if (tabs[0] && tabs[0].id) {
+          // 由于 MV3 权限控制，没有 tabs 权限时 tab.url 会是 undefined 导致报错。
+          // 我们直接向当前 active 的 Tab 发送消息配置，如果是 X 的页面 content script 就能接收并处理。
+          chrome.tabs.sendMessage(tabs[0].id, { action: 'updateSettings', settings }, () => {
+            // 捕获可能出现的接收端不存在的错误（即当前不在 X 页面时）
+            if (chrome.runtime.lastError) {
+              // 忽略错误
+            }
+          });
         }
       });
     });
@@ -47,4 +61,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   hideSidebarToggle.addEventListener('change', saveSettings);
   hideComposerToggle.addEventListener('change', saveSettings);
+  mediaBlurToggle.addEventListener('change', saveSettings);
+  hideMetricsToggle.addEventListener('change', saveSettings);
 });
