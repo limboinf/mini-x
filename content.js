@@ -24,30 +24,48 @@ function applySettings(settings) {
   if (currentSettings.fontFamily) {
     css += `
       body, div, span, p, a, 
+      article, [data-testid="articleBody"],
+      [data-testid="twitterArticleRichTextView"],
+      .DraftEditor-root,
       [data-testid="tweetText"] {
         font-family: ${currentSettings.fontFamily} !important;
       }
     `;
   }
 
-  // Custom Font Size - Targeting tweet texts, user info (name, handle, time), and "Show X Posts" button
+  // Custom Font Size - Targeting tweet texts, user info, articles, and long-form content
   if (currentSettings.fontSize) {
     const fontSizeNum = parseInt(currentSettings.fontSize);
     css += `
+      /* Handle Tweet Text and Article Body */
       [data-testid="tweetText"], 
       [data-testid="tweetText"] *,
+      [data-testid="articleBody"],
+      [data-testid="articleBody"] *,
+      [data-testid="twitterArticleRichTextView"],
+      [data-testid="twitterArticleRichTextView"] *,
+      .DraftEditor-root,
+      .DraftEditor-root *,
+      article [dir="auto"],
+      article [dir="ltr"],
       [data-testid="cellInnerDiv"] button[role="button"] span,
       [data-testid="tweetTextarea_0"],
       [data-testid="tweetTextarea_0"] * {
         font-size: ${fontSizeNum}px !important;
-        line-height: 1.5 !important;
+        line-height: 1.6 !important;
       }
       
+      /* Target the parent article for specific article-only pages if they exist */
+      article section div[dir="auto"] {
+        font-size: ${fontSizeNum}px !important;
+        line-height: 1.6 !important;
+      }
+
       /* User Name, Handle, Time */
       [data-testid="User-Name"] span,
       [data-testid="User-Name"] time {
         font-size: ${Math.max(12, fontSizeNum - 2)}px !important;
-        line-height: 1.5 !important;
+        line-height: 1.4 !important;
       }
     `;
   }

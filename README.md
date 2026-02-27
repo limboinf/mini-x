@@ -4,7 +4,7 @@ Mini X Tweaks 是一款专为优化 X (Twitter) 阅读体验而设计的 Chrome 
 
 ## 🌟 核心功能 (Features)
 
-- **自定义字体大小 (Custom Font Size)**：按需调整推文正文、用户信息展示及按钮的字体大小，提高文本可读性。
+- **自定义阅读字体大小 (Custom Font Size)**：按需调整推文正文、X Articles 文章内容、用户信息展示及按钮的字体大小，显著提升长文阅读体验。
 - **自定义字体样式 (Custom Font Family)**：全局应用用户偏好的字体，带来一致且舒适的阅读体验。
 - **自动隐藏侧边栏 (Auto-hide Sidebar)**：默认使左侧系统导航栏及右侧边栏隐形，释放页面空间，仅在鼠标悬停时平滑展开。
 - **自动隐藏顶部区域 (Auto-hide Navigation & Composer)**：自动隐藏顶部导航栏与发推输入框 (Composer)，将用户的注意力彻底聚焦于推文瀑布流。

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Mini X Tweaks",
-  "version": "1.1",
+  "version": "1.2",
   "description": "Distraction-free X (Twitter): custom font, auto-hide sidebars & composer, media blur, hide metrics, hide favicon for stealth mode.",
   "icons": {
     "16": "icons/icon16.png",
